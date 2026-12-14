@@ -5,7 +5,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import useCarga from '../../utils/useCarga.js';
 import { formatoFecha, formatoPrecio } from '../../utils/formato.js';
 
-const ESTADOS = ['PENDIENTE', 'PAGADA', 'ENVIADA', 'ENTREGADA', 'CANCELADA'];
+const ESTADOS = ['PENDIENTE', 'PAGADA', 'ENVIADA', 'ENTREGADA', 'CANCELADA', 'RECHAZADA', 'EXPIRADA'];
 
 export function OrdenesAdmin() {
   const { datos, cargando, error } = useCarga(() => ordenesService.listar(), []);
@@ -58,7 +58,8 @@ export function OrdenDetalle() {
       {msg && <div className="alert alert-info" role="status">{msg}</div>}
       <p className="mb-1">Fecha: {formatoFecha(o.fecha)}</p>
       <p className="mb-1">Cliente: {o.usuario?.nombre} ({o.usuario?.correo})</p>
-      <p>Despacho: {o.direccion}, {o.comuna}, {o.region}</p>
+      <p className="mb-1">Despacho: {o.direccion}, {o.comuna}, {o.region}</p>
+      <p>Pago: {o.metodoPago || '—'}{o.referenciaPago ? ` · Ref. ${o.referenciaPago}` : ''}</p>
       <div className="mb-3 d-flex align-items-center gap-2">
         <label htmlFor="estado" className="mb-0">Estado:</label>
         {rol === 'ADMIN' ? (

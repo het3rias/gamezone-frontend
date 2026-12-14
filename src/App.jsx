@@ -16,7 +16,7 @@ import Login from './pages/Login.jsx';
 import Registro from './pages/Registro.jsx';
 import Carrito from './pages/Carrito.jsx';
 import Checkout from './pages/Checkout.jsx';
-import { CompraOk, CompraError } from './pages/Compra.jsx';
+import { CompraOk, CompraError, PagoFallido } from './pages/Compra.jsx';
 import AdminLayout from './pages/admin/AdminLayout.jsx';
 import Dashboard from './pages/admin/Dashboard.jsx';
 import { ProductosAdmin, ProductoVer, ProductoForm } from './pages/admin/Productos.jsx';
@@ -53,7 +53,8 @@ export default function App() {
         <Route path="/crear-cuenta" element={<Registro />} />
         <Route path="/carrito" element={<Carrito />} />
         <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
-        <Route path="/compra-exitosa" element={<ProtectedRoute><CompraOk /></ProtectedRoute>} />
+        <Route path="/compra-exitosa" element={<CompraOk />} />
+        <Route path="/pago-fallido" element={<PagoFallido />} />
         <Route path="/compra-fallida" element={<ProtectedRoute><CompraError /></ProtectedRoute>} />
       </Route>
 

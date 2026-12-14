@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import FormField, { claseInput } from '../components/FormField.jsx';
+import GoogleButton from '../components/GoogleButton.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { validarCorreo, validarPassword, hayErrores } from '../utils/validators.js';
 
@@ -18,6 +19,11 @@ export default function Login() {
   const location = useLocation();
   const errores = validarLogin(v);
 
+  const irADestino = (usuario) => {
+    const destino = location.state?.desde || (usuario.rol === 'ADMIN' || usuario.rol === 'VENDEDOR' ? '/admin' : '/');
+    navigate(destino, { replace: true });
+  };
+
   const enviar = async (e) => {
     e.preventDefault();
     setTocado({ correo: true, password: true });
@@ -26,8 +32,7 @@ export default function Login() {
     setEnviando(true);
     try {
       const usuario = await login(v.correo.trim(), v.password);
-      const destino = location.state?.desde || (usuario.rol === 'ADMIN' || usuario.rol === 'VENDEDOR' ? '/admin' : '/');
-      navigate(destino, { replace: true });
+      irADestino(usuario);
     } catch (err) {
       setError(err.status === 401 || err.status === 403 ? 'Correo o contraseña incorrectos.' : err.message);
     } finally {
@@ -51,6 +56,8 @@ export default function Login() {
         </FormField>
         <button className="btn btn-primary w-100" type="submit" disabled={enviando}>{enviando ? 'Ingresando…' : 'Ingresar'}</button>
       </form>
+      <div className="d-flex align-items-center my-3"><hr className="flex-grow-1" /><span className="mx-2 text-muted small">o</span><hr className="flex-grow-1" /></div>
+      <GoogleButton onExito={irADestino} onError={setError} />
       <p className="mt-3 text-center">¿No tienes cuenta? <Link to="/crear-cuenta">Crear cuenta</Link></p>
     </main>
   );

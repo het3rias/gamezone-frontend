@@ -4,7 +4,7 @@ import { productosService } from '../api/servicios.js';
 import useCarga from '../utils/useCarga.js';
 import { useCart } from '../context/CartContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
-import { enOferta, formatoPrecio, placeholderImagen, precioFinal } from '../utils/formato.js';
+import { alFallarImagen, enOferta, formatoPrecio, imagenProducto, precioFinal } from '../utils/formato.js';
 
 export default function ProductoDetalle() {
   const { id } = useParams();
@@ -36,7 +36,7 @@ export default function ProductoDetalle() {
       </nav>
       <div className="row g-4">
         <div className="col-md-6">
-          <img src={p.imagen || placeholderImagen(p.nombre, 600, 450)} className="img-fluid rounded" alt={p.nombre} />
+          <img src={imagenProducto(p, 600, 450)} onError={(e) => alFallarImagen(e, p, 600, 450)} className="img-fluid rounded" alt={p.nombre} />
         </div>
         <div className="col-md-6">
           <h1 className="h2">{p.nombre}</h1>

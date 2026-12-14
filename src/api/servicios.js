@@ -11,6 +11,11 @@ export const authService = {
     sesionStore.guardar(sesion);
     return sesion;
   },
+  async google(credential) {
+    const sesion = await api.post('/auth/google', { credential }, { auth: false });
+    sesionStore.guardar(sesion);
+    return sesion;
+  },
   me: () => api.get('/auth/me'),
   actualizarPerfil: (datos) => api.put('/auth/me', datos),
   logout: () => sesionStore.limpiar(),
@@ -33,6 +38,13 @@ export const ordenesService = {
   obtener: (id) => api.get(`/ordenes/${id}`),
   crear: (datos) => api.post('/ordenes', datos),
   cambiarEstado: (id, estado) => api.patch(`/ordenes/${id}/estado`, { estado }),
+};
+
+export const pagosService = {
+  // Crea la orden PENDIENTE y la transacción en Webpay: devuelve { idOrden, url, token }
+  iniciarWebpay: (datos) => api.post('/pagos/webpay/iniciar', datos),
+  // Resumen de la compra a partir del token de Webpay (público)
+  resultado: (token) => api.get(`/pagos/webpay/resultado?token=${encodeURIComponent(token)}`, { auth: false }),
 };
 
 export const contactoService = {

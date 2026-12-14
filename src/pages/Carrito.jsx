@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
-import { formatoPrecio, placeholderImagen } from '../utils/formato.js';
+import { alFallarImagen, formatoPrecio, imagenProducto } from '../utils/formato.js';
 
 export default function Carrito() {
   const { items, total, cambiarCantidad, quitar, vaciar } = useCart();
@@ -26,7 +26,7 @@ export default function Carrito() {
             {items.map((i) => (
               <tr key={i.id}>
                 <td>
-                  <img src={i.imagen || placeholderImagen(i.nombre, 80, 60)} alt="" width="64" className="me-2 rounded" />
+                  <img src={imagenProducto(i, 80, 60)} onError={(e) => alFallarImagen(e, i, 80, 60)} alt="" width="64" className="me-2 rounded" />
                   {i.nombre}
                 </td>
                 <td>{formatoPrecio(i.precio)}</td>
