@@ -196,6 +196,7 @@ describe('Checkout y resultado de compra', () => {
   it('envía la orden al backend con los items del carrito', async () => {
     const spy = spyOn(window, 'fetch').and.callFake(() => respuestaJson({ id: 7 }, 201));
     const { el, desmontar } = montar(<Checkout />);
+    click($(el, '#pago-simulado'));
     enviar($(el, 'form'));
     await esperar(10);
     const llamada = spy.calls.all().find((c) => c.args[0].endsWith('/ordenes'));
@@ -206,6 +207,7 @@ describe('Checkout y resultado de compra', () => {
   it('conserva el carrito si el pago falla', async () => {
     spyOn(window, 'fetch').and.callFake((u) => (u.endsWith('/ordenes') ? respuestaJson({ mensaje: 'Stock insuficiente' }, 409) : respuestaJson({})));
     const { el, desmontar } = montar(<Checkout />);
+    click($(el, '#pago-simulado'));
     enviar($(el, 'form'));
     await esperar(10);
     expect(JSON.parse(localStorage.getItem('gamezone.carrito')).length).toBe(1);
