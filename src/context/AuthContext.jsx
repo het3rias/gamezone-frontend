@@ -36,6 +36,12 @@ export function AuthProvider({ children }) {
     return s.usuario;
   }, []);
 
+  const loginGoogle = useCallback(async (credential) => {
+    const s = await authService.google(credential);
+    setSesion(s);
+    return s.usuario;
+  }, []);
+
   const registro = useCallback(async (datos) => {
     const s = await authService.registro(datos);
     setSesion(s);
@@ -62,11 +68,12 @@ export function AuthProvider({ children }) {
       rol: sesion?.usuario?.rol || null,
       autenticado: !!sesion?.token,
       login,
+      loginGoogle,
       registro,
       logout,
       actualizarUsuario,
     }),
-    [sesion, login, registro, logout, actualizarUsuario]
+    [sesion, login, loginGoogle, registro, logout, actualizarUsuario]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
