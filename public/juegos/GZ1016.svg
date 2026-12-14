@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Assassin's Creed Valhalla">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(45,70%,52%)"/><stop offset="1" stop-color="hsl(85,65%,22%)"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<g><circle cx="560" cy="150" r="60" fill="#ffffff" opacity=".85"/>
+<polygon points="40,420 230,170 330,300 420,200 640,420" fill="hsl(85,65%,22%)" opacity=".9"/>
+<polygon points="230,170 190,230 230,215 262,235" fill="#ffffff" opacity=".9"/>
+<polygon points="300,420 480,230 760,420" fill="hsl(85,65%,22%)" opacity=".7"/>
+<path d="M330 420 C 380 380, 300 350, 360 300" stroke="#ffffff" stroke-width="10" fill="none" stroke-dasharray="14 12" opacity=".8"/></g>
+<rect y="449" width="800" height="151" fill="#000" opacity=".45"/>
+<text x="400" y="515" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="46" fill="#fff" text-anchor="middle">Assassin's</text><text x="400" y="565" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="46" fill="#fff" text-anchor="middle">Creed Valhalla</text>
+</svg>

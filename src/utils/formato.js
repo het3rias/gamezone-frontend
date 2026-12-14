@@ -26,6 +26,25 @@ export function formatoFecha(iso) {
   return d.toLocaleDateString('es-CL') + ' ' + d.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
 }
 
+// Portada del producto: la URL guardada, o la portada incluida en /juegos/<código>.jpg
+export function imagenProducto(p, w = 400, h = 300) {
+  if (p?.imagen) return p.imagen;
+  if (p?.codigo) return `/juegos/${p.codigo}.jpg`;
+  return placeholderImagen(p?.nombre || '', w, h);
+}
+
+// Si la imagen no carga: primero la ilustración /juegos/<código>.svg y, si tampoco existe, el placeholder generado
+export function alFallarImagen(e, p, w = 400, h = 300) {
+  const img = e.currentTarget;
+  const svg = p?.codigo ? `/juegos/${p.codigo}.svg` : null;
+  if (svg && !img.src.endsWith(svg)) {
+    img.src = svg;
+    return;
+  }
+  img.onerror = null;
+  img.src = placeholderImagen(p?.nombre || '', w, h);
+}
+
 // Imagen SVG generada (data URI) para productos sin imagen
 export function placeholderImagen(texto = '', w = 400, h = 300, mostrarTexto = true) {
   const hue = Array.from(texto).reduce((a, c) => a + c.charCodeAt(0), 0) % 360;

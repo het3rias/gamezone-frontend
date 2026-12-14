@@ -45,7 +45,7 @@
 /* ---- GameZone ---- */
 .banner { height: 380px; object-fit: cover; }
 @media (max-width: 767.98px) { .banner { height: 220px; } }
-.card-producto img.card-img-top { height: 180px; object-fit: cover; }
+.card-producto img.card-img-top { height: 220px; object-fit: contain; background: #14161c; }
 .admin-sidebar { min-height: 100vh; }
 .admin-sidebar .nav-link.active { background: rgba(255, 255, 255, 0.15); border-radius: 0.375rem; }
 .admin-sidebar .nav-link { padding-left: 1rem; }

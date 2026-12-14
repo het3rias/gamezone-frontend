@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Mortal Kombat 11">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(331,70%,52%)"/><stop offset="1" stop-color="hsl(11,65%,22%)"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<g><polygon points="570,250 482,272 547,335 460,310 485,397 422,332 400,420 378,332 315,397 340,310 253,335 318,272 230,250 318,228 253,165 340,190 315,103 378,168 400,80 422,168 485,103 460,190 547,165 482,228" fill="#ffffff" opacity=".95"/>
+<line x1="330" y1="180" x2="470" y2="320" stroke="hsl(11,65%,22%)" stroke-width="26" stroke-linecap="round"/><line x1="470" y1="180" x2="330" y2="320" stroke="hsl(11,65%,22%)" stroke-width="26" stroke-linecap="round"/></g>
+<rect y="499" width="800" height="101" fill="#000" opacity=".45"/>
+<text x="400" y="540" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="46" fill="#fff" text-anchor="middle">Mortal Kombat 11</text>
+</svg>
