@@ -58,3 +58,39 @@ export function validarNumero(valor, { campo, requerido = true, min = 0, entero 
 export function hayErrores(errores) {
   return Object.values(errores).some(Boolean);
 }
+
+// ---------- Pago con tarjeta (simulado) ----------
+// Algoritmo de Luhn: verifica que el número de tarjeta sea matemáticamente válido
+export function luhnValido(numero) {
+  const n = String(numero || '').replace(/[\s-]/g, '');
+  if (!/^\d{13,19}$/.test(n)) return false;
+  let suma = 0;
+  let doble = false;
+  for (let i = n.length - 1; i >= 0; i--) {
+    let d = Number(n[i]);
+    if (doble) { d *= 2; if (d > 9) d -= 9; }
+    suma += d;
+    doble = !doble;
+  }
+  return suma % 10 === 0;
+}
+
+export function validarTarjeta(numero) {
+  if (!(numero || '').trim()) return 'El número de tarjeta es obligatorio.';
+  return luhnValido(numero) ? '' : 'El número de tarjeta no es válido.';
+}
+
+export function validarVencimiento(v, ahora = new Date()) {
+  const t = (v || '').trim();
+  if (!t) return 'El vencimiento es obligatorio.';
+  if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(t)) return 'Usa el formato MM/AA.';
+  const mes = Number(t.slice(0, 2));
+  const anio = 2000 + Number(t.slice(3));
+  if (anio < ahora.getFullYear() || (anio === ahora.getFullYear() && mes < ahora.getMonth() + 1)) return 'La tarjeta está vencida.';
+  return '';
+}
+
+export function validarCvv(cvv) {
+  if (!(cvv || '').trim()) return 'El CVV es obligatorio.';
+  return /^\d{3,4}$/.test(cvv.trim()) ? '' : 'El CVV debe tener 3 o 4 dígitos.';
+}

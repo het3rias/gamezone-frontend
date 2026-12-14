@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { enOferta, formatoPrecio, placeholderImagen, porcentajeDescuento, precioFinal } from '../utils/formato.js';
+import { alFallarImagen, enOferta, formatoPrecio, imagenProducto, porcentajeDescuento, precioFinal } from '../utils/formato.js';
 import { useCart } from '../context/CartContext.jsx';
 
 export default function ProductCard({ producto }) {
@@ -10,7 +10,8 @@ export default function ProductCard({ producto }) {
       <Link to={`/productos/${producto.id}`} className="link-none">
         <div className="position-relative">
           <img
-            src={producto.imagen || placeholderImagen(producto.nombre)}
+            src={imagenProducto(producto)}
+            onError={(e) => alFallarImagen(e, producto)}
             className="card-img-top"
             alt={producto.nombre}
           />

@@ -19,7 +19,7 @@ module.exports = (config) => {
         ],
       },
       resolve: { extensions: ['.js', '.jsx'] },
-      plugins: [new webpack.DefinePlugin({ __API_URL__: JSON.stringify('http://api.test/api/v1') })],
+      plugins: [new webpack.DefinePlugin({ __API_URL__: JSON.stringify('http://api.test/api/v1'), __GOOGLE_CLIENT_ID__: JSON.stringify('') })],
     },
     reporters: ['dots', 'coverage'],
     coverageReporter: {

@@ -18,6 +18,7 @@ export function agregarItem(items, producto, cantidad = 1) {
       nombre: producto.nombre,
       precio,
       imagen: producto.imagen || '',
+      codigo: producto.codigo,
       stock: producto.stock,
       cantidad: Math.min(cantidad, max),
     },
